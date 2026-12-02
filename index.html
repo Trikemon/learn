@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bạn Học Tiếng Anh Cho Giỏi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand" onclick="navigate('welcome')">
+      <span class="brand-icon">🦁</span>
+      <div class="brand-text">
+        <h1>Bạn Học Tiếng Anh Cho Giỏi</h1>
+        <span>Học Tập Cho Mọi Lứa Tuổi / Learning for all Ages</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <!-- Star Display Badge -->
+      <div id="star-badge" class="star-badge" title="Tổng số sao đạt được">
+        <span class="star-icon">⭐</span>
+        <span id="star-count">0</span>
+      </div>
+      <div class="cards-total-badge" title="Tổng số thẻ học">
+        <span>📚 1500 Cards</span>
+      </div>
+
+      <button class="btn btn-home" onclick="navigate('hub')">
+        <span class="btn-icon">🏠</span>
+        <span class="btn-text">Danh Mục</span>
+      </button>
+      <button class="btn btn-sound" onclick="speakWord('Welcome! Click to drop matching cards or type the spelling in the box.')">
+        <span class="btn-icon">🔊</span>
+        <span class="btn-text">Giọng Đọc</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: Welcome Screen -->
+  <main id="screen-welcome" class="screen active">
+    <div class="hero-card">
+      <div class="appetizing-header">
+        <h1 class="title-vietnamese">Bạn Đồng Hành Tiếng Anh Của Bạn</h1>
+        <div class="title-english-pill">
+          <span class="sparkle-icon">✨</span>
+          <span>Your English Companion</span>
+          <span class="sparkle-icon">✨</span>
+        </div>
+      </div>
+
+      <div class="mascot">🌟</div>
+      <h2 class="hero-title">Chào Mừng Bạn! / Welcome!</h2>
+      <p class="hero-subtitle">
+        Cùng khám phá kho từ vựng sinh động và rèn luyện kỹ năng qua trò chơi ghép từ và đánh vần cực kỳ vui nhộn!
+      </p>
+      <p class="hero-subtitle-en">
+        Explore a vibrant vocabulary collection and sharpen your skills with interactive word-matching and spelling games!
+      </p>
+      <button class="btn btn-start" onclick="navigate('hub')">
+        <span class="btn-text">Bắt Đầu Chơi / Start</span>
+        <span class="btn-icon">🚀</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: Hub Screen (4 Rows Layout) -->
+  <main id="screen-hub" class="screen">
+    <div class="section-title">
+      <span>🎒</span>
+      <span>Chọn Chủ Đề / Select Category</span>
+    </div>
+
+    <div class="grid-categories">
+      <!-- 1. Fruits -->
+      <div class="cat-card" onclick="startCategoryGame('fruits')">
+        <span class="cat-icon">🍎</span>
+        <span class="cat-label-vi">Trái Cây / Fruits</span>
+      </div>
+      <!-- 2. Colors -->
+      <div class="cat-card" onclick="startCategoryGame('colors')">
+        <span class="cat-icon">🎨</span>
+        <span class="cat-label-vi">Màu Sắc / Colors</span>
+      </div>
+      <!-- 3. Numbers -->
+      <div class="cat-card" onclick="startCategoryGame('numbers')">
+        <span class="cat-icon">🔢</span>
+        <span class="cat-label-vi">Chữ Số / Numbers</span>
+      </div>
+      <!-- 4. Family -->
+      <div class="cat-card" onclick="startCategoryGame('family')">
+        <span class="cat-icon">👨‍👩‍👧‍👦</span>
+        <span class="cat-label-vi">Gia Đình / Family</span>
+      </div>
+      <!-- 5. Vegetables -->
+      <div class="cat-card" onclick="startCategoryGame('vegetables')">
+        <span class="cat-icon">🥕</span>
+        <span class="cat-label-vi">Rau Củ / Vegetables</span>
+      </div>
+      <!-- 6. Objects -->
+      <div class="cat-card" onclick="startCategoryGame('objects')">
+        <span class="cat-icon">🧸</span>
+        <span class="cat-label-vi">Đồ Vật / Objects</span>
+      </div>
+      <!-- 7. Animals -->
+      <div class="cat-card" onclick="startCategoryGame('animals')">
+        <span class="cat-icon">🐶</span>
+        <span class="cat-label-vi">Động Vật / Animals</span>
+      </div>
+      <!-- 8. Body Parts -->
+      <div class="cat-card" onclick="startCategoryGame('body')">
+        <span class="cat-icon">👀</span>
+        <span class="cat-label-vi">Cơ Thể / Body Parts</span>
+      </div>
+      <!-- 9. Spelling -->
+      <div class="cat-card" onclick="startCategoryGame('spelling')">
+        <span class="cat-icon">🔤</span>
+        <span class="cat-label-vi">Chính Tả / Spelling</span>
+      </div>
+      <!-- 10. Grammar -->
+      <div class="cat-card" onclick="startCategoryGame('grammar')">
+        <span class="cat-icon">📝</span>
+        <span class="cat-label-vi">Ngữ Pháp / Grammar</span>
+      </div>
+      <!-- 11. Mathematics -->
+      <div class="cat-card" onclick="startCategoryGame('mathematics')">
+        <span class="cat-icon">📐</span>
+        <span class="cat-label-vi">Toán Học / Mathematics</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 3: Gameplay Board -->
+  <main id="screen-drag-game" class="screen">
+    <div class="game-header">
+      <div class="game-title">
+        <h2 id="current-game-title">Ghép Từ & Đánh Vần</h2>
+        <p id="game-instruction-vi">Nhấp vào từ Tiếng Anh bên phải, sau đó nhấp vào ô Tiếng Việt bên trái để đặt từ!</p>
+        <p id="game-instruction-en">Click an English word on the right, then click the matching Vietnamese box on the left!</p>
+      </div>
+
+      <div class="game-actions" id="standard-game-actions">
+        <button id="btn-submit" class="btn btn-submit" onclick="submitAnswers()" disabled>
+          <span class="btn-icon">✨</span>
+          <span class="btn-text">Kiểm Tra / Submit</span>
+        </button>
+        <button class="btn btn-refresh" onclick="restartCurrentCategory()">
+          <span class="btn-icon">🎲</span>
+          <span class="btn-text">Đổi Từ Mới / Next Words</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Grammar 6 Subcategory Buttons -->
+    <div id="grammar-nav-bar" class="subcat-nav-bar" style="display: none;">
+      <button class="btn-subcat active" id="btn-sub-alphabet" onclick="selectGrammarSubcategory('alphabet')">
+        <span class="sub-icon">🔤</span>
+        <span class="sub-label">
+          <span class="sub-vi">Bảng Chữ Cái</span>
+          <span class="sub-en">Alphabet</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-sub-nouns" onclick="selectGrammarSubcategory('nouns')">
+        <span class="sub-icon">🏷️</span>
+        <span class="sub-label">
+          <span class="sub-vi">Danh Từ</span>
+          <span class="sub-en">Nouns</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-sub-verbs" onclick="selectGrammarSubcategory('verbs')">
+        <span class="sub-icon">🏃</span>
+        <span class="sub-label">
+          <span class="sub-vi">Động Từ</span>
+          <span class="sub-en">Verbs</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-sub-adjectives" onclick="selectGrammarSubcategory('adjectives')">
+        <span class="sub-icon">✨</span>
+        <span class="sub-label">
+          <span class="sub-vi">Tính Từ</span>
+          <span class="sub-en">Adjectives</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-sub-tenses" onclick="selectGrammarSubcategory('tenses')">
+        <span class="sub-icon">⏳</span>
+        <span class="sub-label">
+          <span class="sub-vi">Các Thì</span>
+          <span class="sub-en">Tenses</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-sub-sentences" onclick="selectGrammarSubcategory('sentences')">
+        <span class="sub-icon">💬</span>
+        <span class="sub-label">
+          <span class="sub-vi">Mẫu Câu</span>
+          <span class="sub-en">Sentences</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Math 6 Subcategory Buttons -->
+    <div id="math-nav-bar" class="subcat-nav-bar" style="display: none;">
+      <button class="btn-subcat active" id="btn-math-tables" onclick="selectMathSubcategory('tables')">
+        <span class="sub-icon">🧮</span>
+        <span class="sub-label">
+          <span class="sub-vi">Bảng Số Học</span>
+          <span class="sub-en">Arithmetic Tables</span>
+        </span>
+      </button>
+      <button class="btn-subcat" id="btn-math-fractions-remainders" onclick="selectMathSubcategory('fractions_remainders')">
+        <span class="sub-icon">🔢</span>
+        <span class="sub-label">
+          <span class="sub-vi">Phân Số & Số Dư</span>
+          <span class="sub-en">Fractions & Remainders</span>
+        </span>
+      </button>
+      <!-- Sub-category 3: Order of Operations -->
+      <button class="btn-subcat" id="btn-math-order-of-operations" onclick="selectMathSubcategory('order_of_operations')">
+        <span class="sub-icon">📐</span>
+        <span class="sub-label">
+          <span class="sub-vi">Thứ Tự Phép Tính</span>
+          <span class="sub-en">Order of Operations</span>
+        </span>
+      </button>
+      <button class="btn-subcat btn-subcat-disabled" disabled title="Tạm thời khóa">
+        <span class="sub-icon">📏</span>
+        <span class="sub-label">
+          <span class="sub-vi">Đo Lường</span>
+          <span class="sub-en">Measurement</span>
+        </span>
+      </button>
+      <button class="btn-subcat btn-subcat-disabled" disabled title="Tạm thời khóa">
+        <span class="sub-icon">📊</span>
+        <span class="sub-label">
+          <span class="sub-vi">Đại Số & Đồ Thị</span>
+          <span class="sub-en">Algebra & Graphs</span>
+        </span>
+      </button>
+      <button class="btn-subcat btn-subcat-disabled" disabled title="Tạm thời khóa">
+        <span class="sub-icon">🧩</span>
+        <span class="sub-label">
+          <span class="sub-vi">Toán Đố</span>
+          <span class="sub-en">Word Problems</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Math Arithmetic Tables 4 Operation Buttons -->
+    <div id="math-tables-nav-bar" class="subcat-nested-bar" style="display: none;">
+      <button class="btn-nested active" id="btn-math-op-addition" onclick="selectMathOperation('addition')">
+        <span class="nested-icon">➕</span>
+        <span class="nested-label">Phép Cộng / Addition</span>
+      </button>
+      <button class="btn-nested" id="btn-math-op-subtraction" onclick="selectMathOperation('subtraction')">
+        <span class="nested-icon">➖</span>
+        <span class="nested-label">Phép Trừ / Subtraction</span>
+      </button>
+      <button class="btn-nested" id="btn-math-op-multiplication" onclick="selectMathOperation('multiplication')">
+        <span class="nested-icon">✖️</span>
+        <span class="nested-label">Phép Nhân / Multiplication</span>
+      </button>
+      <button class="btn-nested" id="btn-math-op-division" onclick="selectMathOperation('division')">
+        <span class="nested-icon">➗</span>
+        <span class="nested-label">Phép Chia / Division</span>
+      </button>
+    </div>
+
+    <div id="score-banner" class="score-banner"></div>
+
+    <!-- Alphabet View (A to Z with speaker on left) -->
+    <div id="grammar-alphabet-container" class="grammar-alphabet-board" style="display: none;">
+      <div class="alphabet-header">
+        <span class="alphabet-title">Bảng Chữ Cái Tiếng Anh / English Alphabet (A - Z)</span>
+        <button class="btn-sound-all" onclick="speakFullAlphabet()">🔊 Đọc Toàn Bộ / Speak All</button>
+      </div>
+      <div id="alphabet-grid" class="alphabet-grid"></div>
+    </div>
+
+    <!-- Drag / Matching Board -->
+    <div id="main-drag-board" class="drag-board">
+      <div class="board-column">
+        <div class="col-header">
+          <span id="left-col-title">Tiếng Việt / Vietnamese</span>
+        </div>
+        <div id="target-slots-container"></div>
+      </div>
+
+      <div class="board-column">
+        <div class="col-header">
+          <span id="right-col-title">Tiếng Anh / English</span>
+          <span id="right-col-sub" style="font-size: 0.98rem; color: var(--text-light);">Nhấp chọn thẻ / Click to select</span>
+        </div>
+        <div id="source-cards-bank" class="source-bank"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="base.js"></script>
+  <!-- Category datasets -->
+  <script src="fruits.js"></script>
+  <script src="colors.js"></script>
+  <script src="family.js"></script>
+  <script src="vegetables.js"></script>
+  <script src="objects.js"></script>
+  <script src="animals.js"></script>
+  <script src="body.js"></script>
+  <script src="spelling.js"></script>
+  <script src="grammar.js"></script>
+  <script src="mathematics.js"></script>
+
+  <!-- Main game engine -->
+  <script src="app.js"></script>
+</body>
+</html>
